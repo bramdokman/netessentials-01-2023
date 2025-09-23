@@ -176,7 +176,7 @@ public class ShapeDrawingIntegrationTests
         canvas[1].LineWidth = 10;
 
         // Add more shapes
-        canvas.Add(new Triangle { Base = 30, Heigth = 40, Angle = 90, Location = new Position { X = 75, Y = 75 } });
+        canvas.Add(new Triangle { Base = 30, Height = 40, Angle = 90, Location = new Position { X = 75, Y = 75 } });
 
         var drawCalls = 0;
         _mockDevice.Setup(d => d.DrawCircle(It.IsAny<Circle>())).Callback(() => drawCalls++);
