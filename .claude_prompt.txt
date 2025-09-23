@@ -1,0 +1,28 @@
+Please complete the following task in the current directory:
+
+Task ID: ae9e04fc
+Title: Test Coverage Improvement - netessentials-01-2023
+
+# Task: Test Coverage Improvement - netessentials-01-2023
+
+## Description
+Increase test coverage for netessentials-01-2023 to industry standards
+
+## Requirements
+- Add unit tests
+- Create integration tests
+- Test edge cases
+- Set up coverage reporting
+
+
+Instructions:
+1. Analyze the codebase to understand the current structure
+2. Implement ALL requirements listed above
+3. Create or modify files as needed
+4. Ensure your changes are working correctly
+5. Use git to commit your changes with a descriptive message
+
+IMPORTANT: You must ACTUALLY implement the changes - create files, write code, make modifications. Do NOT just analyze or describe what should be done. Take real actions using your tools.
+
+Current directory: /tmp/aca-workspaces/ae9e04fc_e17c488c/netessentials-01-2023
+Branch: aca/ae9e04fc

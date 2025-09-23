@@ -56,6 +56,18 @@ run_tests "Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/Shapes.Tests.cspro
 # WebApp.Tests
 run_tests "Demos/Live/Module 3/WebApp.Tests/WebApp.Tests.csproj" "WebApp.Tests"
 
+# VuilnisMan.Tests
+run_tests "Demos/Live/Module 4/VuilnisMan.Tests/VuilnisMan.Tests.csproj" "VuilnisMan.Tests"
+
+# Cerials.Tests
+run_tests "Demos/Live/Module 1/Cerials.Tests/Cerials.Tests.csproj" "Cerials.Tests"
+
+# Certificates.Tests
+run_tests "Demos/Module 6/Certificates.Tests/Certificates.Tests.csproj" "Certificates.Tests"
+
+# GarbageMan.Tests
+run_tests "Demos/Module 4/GarbageMan.Tests/GarbageMan.Tests.csproj" "GarbageMan.Tests"
+
 # Generate summary report
 echo ""
 echo "========================================="

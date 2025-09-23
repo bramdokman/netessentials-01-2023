@@ -6,7 +6,7 @@ This project now includes comprehensive test coverage with unit tests, integrati
 
 ## Test Projects Created
 
-### 1. Shapes.Tests
+### 1. Shapes.Tests (Exercise 1)
 **Location:** `Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/`
 
 Tests for the Shapes library including:
@@ -18,12 +18,42 @@ Tests for the Shapes library including:
 - **IntegrationTests/ShapeDrawingIntegrationTests.cs**: Integration tests for shape drawing scenarios
 - **EdgeCaseTests/EdgeCaseTests.cs**: Edge cases and boundary condition tests
 
-### 2. WebApp.Tests
+### 2. Shapes.Tests (Exercise 2)
+**Location:** `Exercises/Exercise 2/Starter/Drawing/Shapes.Tests/`
+
+Additional comprehensive tests for the Shapes library including:
+- **ShapeTests.cs**: Full coverage of all shape types with unit, integration and edge case tests
+
+### 3. WebApp.Tests
 **Location:** `Demos/Live/Module 3/WebApp.Tests/`
 
 Tests for the WebApp API including:
 - **WeatherForecastTests.cs**: WeatherForecast model tests
 - **WeatherForecastControllerTests.cs**: API controller tests
+
+### 4. VuilnisMan.Tests
+**Location:** `Demos/Live/Module 4/VuilnisMan.Tests/`
+
+Tests for resource management including:
+- **DbWriterTests.cs**: Database writer unit tests, integration tests, and edge cases
+
+### 5. Cerials.Tests
+**Location:** `Demos/Live/Module 1/Cerials.Tests/`
+
+Tests for serialization including:
+- **PersonTests.cs**: Person class tests with XML serialization, integration tests, and edge cases
+
+### 6. Certificates.Tests
+**Location:** `Demos/Module 6/Certificates.Tests/`
+
+Tests for certificate and cryptography operations including:
+- **CertificateHandlerTests.cs**: RSA encryption/decryption, certificate handling, integration tests, and edge cases
+
+### 7. GarbageMan.Tests
+**Location:** `Demos/Module 4/GarbageMan.Tests/`
+
+Tests for unmanaged resource handling including:
+- **UnmanagedResourceTests.cs**: Resource lifecycle tests, dispose pattern tests, and edge cases
 
 ## Running Tests
 
