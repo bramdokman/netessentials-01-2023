@@ -52,16 +52,21 @@ namespace Confidentiality
         private static void Asymmetrisch()
         {
             string msg = "Hello World";
-            RSA ontvanger = new RSACryptoServiceProvider();
+            // Security: Use RSA.Create() instead of deprecated RSACryptoServiceProvider
+            // This ensures using the latest and most secure RSA implementation
+            RSA ontvanger = RSA.Create(2048); // Use at least 2048-bit key size
             var pub = ontvanger.ToXmlString(false);
 
             // Sender
-            RSA sender = new RSACryptoServiceProvider();
+            RSA sender = RSA.Create();
             sender.FromXmlString(pub);
-            byte[] cipher = sender.Encrypt(Encoding.UTF8.GetBytes(msg), RSAEncryptionPadding.Pkcs1);
+            // Security: Use OAEP padding instead of PKCS1 to prevent padding oracle attacks
+            // OAEP (Optimal Asymmetric Encryption Padding) is more secure than PKCS1
+            byte[] cipher = sender.Encrypt(Encoding.UTF8.GetBytes(msg), RSAEncryptionPadding.OaepSHA256);
 
             // Ontvanger
-            byte[] data = ontvanger.Decrypt(cipher, RSAEncryptionPadding.Pkcs1);
+            // Security: Use matching OAEP padding for decryption
+            byte[] data = ontvanger.Decrypt(cipher, RSAEncryptionPadding.OaepSHA256);
             Console.WriteLine(Encoding.UTF8.GetString(data));
 
         }

@@ -21,12 +21,19 @@ namespace WebApi.Controllers
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
-            // Check Authentication Data
+            // Security: Properly log authentication headers without exposing sensitive data
             if (Request.Headers.Authorization.Count > 0)
             {
+                // Log only the authentication scheme, not the actual token/credentials
                 foreach (var item in Request.Headers.Authorization)
                 {
-                    Console.WriteLine($"{item}");
+                    // Extract only the scheme (e.g., "Bearer", "Basic") without the actual token
+                    var authParts = item?.Split(' ', 2);
+                    if (authParts?.Length > 0)
+                    {
+                        _logger.LogInformation($"Authentication scheme used: {authParts[0]}");
+                        // Security: Never log the actual token/credentials (authParts[1])
+                    }
                 }
             }
 

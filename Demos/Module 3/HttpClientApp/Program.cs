@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Polly;
 using Polly.Extensions.Http;
@@ -109,21 +110,44 @@ public class Program
     }
     private static void AuthClient()
     {
+        // Security: Load sensitive credentials from configuration, not hardcoded
+        // For production, use environment variables, Azure Key Vault, or other secure storage
+        var configuration = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json", optional: true)
+            .AddEnvironmentVariables()
+            .Build();
+
         var factory = new DefaultServiceProviderFactory();
         var services = new ServiceCollection();
         var builder = factory.CreateBuilder(services);
+
+        // Get credentials from configuration
+        var bearerToken = configuration["Authentication:BearerToken"] ?? Environment.GetEnvironmentVariable("AUTH_BEARER_TOKEN");
+        var username = configuration["Authentication:Username"] ?? Environment.GetEnvironmentVariable("AUTH_USERNAME");
+        var password = configuration["Authentication:Password"] ?? Environment.GetEnvironmentVariable("AUTH_PASSWORD");
+        var domain = configuration["Authentication:Domain"] ?? Environment.GetEnvironmentVariable("AUTH_DOMAIN");
+
         builder.AddHttpClient("weather", opts =>
         {
             opts.BaseAddress = new Uri("https://localhost:8001/");
-            opts.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", "token");
+            if (!string.IsNullOrEmpty(bearerToken))
+            {
+                opts.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", bearerToken);
+            }
         })
         .ConfigurePrimaryHttpMessageHandler(() =>
         {
-            return new HttpClientHandler
+            var handler = new HttpClientHandler
             {
-                Credentials = new NetworkCredential("user", "pass", "domain"),
                 UseCookies = true
             };
+
+            if (!string.IsNullOrEmpty(username) && !string.IsNullOrEmpty(password))
+            {
+                handler.Credentials = new NetworkCredential(username, password, domain);
+            }
+
+            return handler;
         });
 
         var provider = builder.BuildServiceProvider();
