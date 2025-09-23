@@ -1,0 +1,42 @@
+# Dockerfile for running tests with coverage
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS test
+
+WORKDIR /src
+
+# Copy all project files
+COPY . .
+
+# Restore dependencies for all test projects
+RUN find . -name "*.Tests.csproj" -exec dotnet restore {} \;
+
+# Install report generator tool
+RUN dotnet tool install -g dotnet-reportgenerator-globaltool
+ENV PATH="${PATH}:/root/.dotnet/tools"
+
+# Run tests with coverage
+CMD ["bash", "-c", "\
+    mkdir -p /src/TestResults/Coverage && \
+    echo 'Running Shapes.Tests...' && \
+    cd /src/Exercises/Exercise\\ 1/Solution/Drawing && \
+    dotnet test Shapes.Tests/Shapes.Tests.csproj \
+        --logger 'console;verbosity=normal' \
+        --collect:'XPlat Code Coverage' \
+        /p:CollectCoverage=true \
+        /p:CoverletOutputFormat=cobertura \
+        /p:CoverletOutput=/src/TestResults/Coverage/shapes.xml && \
+    echo 'Running WebApp.Tests...' && \
+    cd /src/Demos/Live/Module\\ 3 && \
+    dotnet test WebApp.Tests/WebApp.Tests.csproj \
+        --logger 'console;verbosity=normal' \
+        --collect:'XPlat Code Coverage' \
+        /p:CollectCoverage=true \
+        /p:CoverletOutputFormat=cobertura \
+        /p:CoverletOutput=/src/TestResults/Coverage/webapp.xml && \
+    echo 'Generating coverage report...' && \
+    cd /src && \
+    reportgenerator \
+        -reports:/src/TestResults/Coverage/*.xml \
+        -targetdir:/src/TestResults/CoverageReport \
+        -reporttypes:Html && \
+    echo 'Test execution completed. Coverage report available in TestResults/CoverageReport/' \
+"]

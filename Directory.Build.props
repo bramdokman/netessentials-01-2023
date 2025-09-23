@@ -1,0 +1,74 @@
+<Project>
+  <!-- Global properties for all projects in the solution -->
+
+  <!-- Code Coverage Settings -->
+  <PropertyGroup>
+    <!-- Enable code coverage collection -->
+    <CollectCoverage>true</CollectCoverage>
+
+    <!-- Coverage output format (supports multiple formats separated by comma) -->
+    <CoverletOutputFormat>cobertura,lcov,opencover</CoverletOutputFormat>
+
+    <!-- Coverage output path -->
+    <CoverletOutput>./TestResults/Coverage/</CoverletOutput>
+
+    <!-- Exclude patterns from coverage -->
+    <ExcludeByAttribute>Obsolete,GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+    <Exclude>[xunit.*]*,[*.Tests]*,[nunit.*]*,[moq.*]*,[FluentAssertions.*]*</Exclude>
+
+    <!-- Skip auto-implemented properties from coverage -->
+    <SkipAutoProps>true</SkipAutoProps>
+
+    <!-- Include test project sources in coverage analysis -->
+    <IncludeTestAssembly>false</IncludeTestAssembly>
+
+    <!-- Single hit detection to avoid inflated coverage -->
+    <SingleHit>true</SingleHit>
+
+    <!-- Use source link for better debugging -->
+    <UseSourceLink>true</UseSourceLink>
+
+    <!-- Coverage threshold settings -->
+    <Threshold>80</Threshold>
+    <ThresholdType>line,branch,method</ThresholdType>
+    <ThresholdStat>total</ThresholdStat>
+  </PropertyGroup>
+
+  <!-- Test Runner Settings -->
+  <PropertyGroup>
+    <!-- Enable parallel test execution -->
+    <ParallelizeTestCollections>true</ParallelizeTestCollections>
+
+    <!-- Set test timeout (in milliseconds) -->
+    <TestTimeout>60000</TestTimeout>
+
+    <!-- Generate detailed test logs -->
+    <GenerateTestArtifacts>true</GenerateTestArtifacts>
+  </PropertyGroup>
+
+  <!-- Build Settings -->
+  <PropertyGroup>
+    <!-- Treat warnings as errors in CI/CD -->
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+
+    <!-- Enable nullable reference types -->
+    <Nullable>enable</Nullable>
+
+    <!-- Language version -->
+    <LangVersion>latest</LangVersion>
+
+    <!-- Enable implicit usings -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Code Analysis Settings -->
+  <PropertyGroup>
+    <!-- Enable all analyzers -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <!-- Code analysis rule set -->
+    <CodeAnalysisRuleSet>$(MSBuildThisFileDirectory)CodeAnalysis.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+
+</Project>
