@@ -154,7 +154,7 @@ public class EdgeCaseTests
             {
                 0 => new Circle { Radius = i % 100 },
                 1 => new Rectangle { Width = i % 100, Height = i % 50 },
-                _ => new Triangle { Base = i % 100, Heigth = i % 75, Angle = i % 360 }
+                _ => new Triangle { Base = i % 100, Height = i % 75, Angle = i % 360 }
             });
         }
 
