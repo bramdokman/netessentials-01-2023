@@ -252,7 +252,7 @@ public class EdgeCaseTests
     public void Triangle_WithAnglesOutsideNormalRange_ShouldBeHandled(int angle)
     {
         // Arrange
-        var triangle = new Triangle { Base = 10, Heigth = 10, Angle = angle };
+        var triangle = new Triangle { Base = 10, Height = 10, Angle = angle };
 
         // Act
         var act = () => triangle.Draw(_mockDevice.Object);
