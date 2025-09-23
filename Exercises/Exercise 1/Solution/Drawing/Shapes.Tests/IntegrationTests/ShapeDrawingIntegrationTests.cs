@@ -23,7 +23,7 @@ public class ShapeDrawingIntegrationTests
         {
             new Circle { Radius = 10, Location = new Position { X = 0, Y = 0 } },
             new Rectangle { Width = 20, Height = 30, Location = new Position { X = 10, Y = 10 } },
-            new Triangle { Base = 15, Heigth = 25, Angle = 45, Location = new Position { X = 20, Y = 20 } }
+            new Triangle { Base = 15, Height = 25, Angle = 45, Location = new Position { X = 20, Y = 20 } }
         };
 
         var callOrder = new List<string>();
