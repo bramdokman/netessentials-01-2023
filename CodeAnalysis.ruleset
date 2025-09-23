@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RuleSet Name="Security Code Analysis Rules" Description="Code analysis rules for security best practices" ToolsVersion="16.0">
+  <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.CodeAnalysis.NetAnalyzers">
+    <!-- Security Rules -->
+    <Rule Id="CA2100" Action="Error" /> <!-- Review SQL queries for security vulnerabilities -->
+    <Rule Id="CA2119" Action="Error" /> <!-- Seal methods that satisfy private interfaces -->
+    <Rule Id="CA2153" Action="Error" /> <!-- Do not catch corrupted state exceptions -->
+    <Rule Id="CA3001" Action="Error" /> <!-- Review code for SQL injection vulnerabilities -->
+    <Rule Id="CA3002" Action="Error" /> <!-- Review code for XSS vulnerabilities -->
+    <Rule Id="CA3003" Action="Error" /> <!-- Review code for file path injection vulnerabilities -->
+    <Rule Id="CA3004" Action="Error" /> <!-- Review code for information disclosure vulnerabilities -->
+    <Rule Id="CA3005" Action="Error" /> <!-- Review code for LDAP injection vulnerabilities -->
+    <Rule Id="CA3006" Action="Error" /> <!-- Review code for process command injection vulnerabilities -->
+    <Rule Id="CA3007" Action="Error" /> <!-- Review code for open redirect vulnerabilities -->
+    <Rule Id="CA3008" Action="Error" /> <!-- Review code for XPath injection vulnerabilities -->
+    <Rule Id="CA3009" Action="Error" /> <!-- Review code for XML injection vulnerabilities -->
+    <Rule Id="CA3010" Action="Error" /> <!-- Review code for XAML injection vulnerabilities -->
+    <Rule Id="CA3011" Action="Error" /> <!-- Review code for DLL injection vulnerabilities -->
+    <Rule Id="CA3012" Action="Error" /> <!-- Review code for regex injection vulnerabilities -->
+    <Rule Id="CA5350" Action="Error" /> <!-- Do not use weak cryptographic algorithms -->
+    <Rule Id="CA5351" Action="Error" /> <!-- Do not use broken cryptographic algorithms -->
+    <Rule Id="CA5358" Action="Error" /> <!-- Do not use unsafe cipher modes -->
+    <Rule Id="CA5359" Action="Error" /> <!-- Do not disable certificate validation -->
+    <Rule Id="CA5360" Action="Error" /> <!-- Do not call dangerous methods in deserialization -->
+    <Rule Id="CA5361" Action="Error" /> <!-- Do not disable SChannel use of strong crypto -->
+    <Rule Id="CA5363" Action="Error" /> <!-- Do not disable request validation -->
+    <Rule Id="CA5364" Action="Error" /> <!-- Do not use deprecated security protocols -->
+    <Rule Id="CA5365" Action="Error" /> <!-- Do not disable HTTP header checking -->
+    <Rule Id="CA5382" Action="Error" /> <!-- Use secure cookies in ASP.NET Core -->
+    <Rule Id="CA5383" Action="Error" /> <!-- Ensure use secure cookies in ASP.NET Core -->
+    <Rule Id="CA5384" Action="Error" /> <!-- Do not use digital signature algorithm (DSA) -->
+    <Rule Id="CA5385" Action="Error" /> <!-- Use RSA algorithm with sufficient key size -->
+    <Rule Id="CA5390" Action="Error" /> <!-- Do not hard-code encryption key -->
+    <Rule Id="CA5391" Action="Error" /> <!-- Use antiforgery tokens in ASP.NET Core MVC controllers -->
+    <Rule Id="CA5394" Action="Error" /> <!-- Do not use insecure randomness -->
+    <Rule Id="CA5396" Action="Error" /> <!-- Set HttpOnly to true for HttpCookie -->
+    <Rule Id="CA5397" Action="Error" /> <!-- Do not use deprecated SslProtocols values -->
+  </Rules>
+
+  <Rules AnalyzerId="Microsoft.CodeQuality.Analyzers" RuleNamespace="Microsoft.CodeQuality.Analyzers">
+    <!-- Code Quality Rules with Security Implications -->
+    <Rule Id="CA1001" Action="Warning" /> <!-- Types that own disposable fields should be disposable -->
+    <Rule Id="CA1019" Action="Warning" /> <!-- Define accessors for attribute arguments -->
+    <Rule Id="CA1060" Action="Warning" /> <!-- Move P/Invokes to NativeMethods class -->
+    <Rule Id="CA1061" Action="Warning" /> <!-- Do not hide base class methods -->
+    <Rule Id="CA1501" Action="Warning" /> <!-- Avoid excessive inheritance -->
+    <Rule Id="CA1502" Action="Warning" /> <!-- Avoid excessive complexity -->
+    <Rule Id="CA1505" Action="Warning" /> <!-- Avoid unmaintainable code -->
+    <Rule Id="CA1506" Action="Warning" /> <!-- Avoid excessive class coupling -->
+    <Rule Id="CA1821" Action="Warning" /> <!-- Remove empty finalizers -->
+    <Rule Id="CA2000" Action="Warning" /> <!-- Dispose objects before losing scope -->
+    <Rule Id="CA2002" Action="Warning" /> <!-- Do not lock on objects with weak identity -->
+    <Rule Id="CA2007" Action="Warning" /> <!-- Do not directly await a Task -->
+    <Rule Id="CA2213" Action="Warning" /> <!-- Disposable fields should be disposed -->
+    <Rule Id="CA2216" Action="Warning" /> <!-- Disposable types should declare finalizer -->
+  </Rules>
+
+  <Rules AnalyzerId="StyleCop.Analyzers" RuleNamespace="StyleCop.Analyzers">
+    <!-- Style rules that can impact security -->
+    <Rule Id="SA1300" Action="Warning" /> <!-- Element should begin with upper-case letter -->
+    <Rule Id="SA1303" Action="Warning" /> <!-- Const field names should begin with upper-case letter -->
+    <Rule Id="SA1649" Action="Warning" /> <!-- File name should match first type name -->
+  </Rules>
+</RuleSet>

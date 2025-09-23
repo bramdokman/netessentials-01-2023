@@ -1,0 +1,28 @@
+Please complete the following task in the current directory:
+
+Task ID: 33009ce2
+Title: Security Vulnerability Scan - netessentials-01-2023
+
+# Task: Security Vulnerability Scan - netessentials-01-2023
+
+## Description
+Scan netessentials-01-2023 for security vulnerabilities and fix critical issues
+
+## Requirements
+- Run security scan
+- Fix critical vulnerabilities
+- Update dependencies
+- Add security policies
+
+
+Instructions:
+1. Analyze the codebase to understand the current structure
+2. Implement ALL requirements listed above
+3. Create or modify files as needed
+4. Ensure your changes are working correctly
+5. Use git to commit your changes with a descriptive message
+
+IMPORTANT: You must ACTUALLY implement the changes - create files, write code, make modifications. Do NOT just analyze or describe what should be done. Take real actions using your tools.
+
+Current directory: /tmp/aca-workspaces/33009ce2_cd9e36b9/netessentials-01-2023
+Branch: aca/33009ce2

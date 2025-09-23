@@ -1,0 +1,73 @@
+version: 2
+updates:
+  # Enable version updates for NuGet dependencies
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "02:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    assignees:
+      - "security-team"
+    reviewers:
+      - "security-team"
+      - "dev-team"
+    labels:
+      - "dependencies"
+      - "security"
+      - "automated"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+    allow:
+      # Allow both direct and indirect updates for all dependencies
+      - dependency-type: "all"
+    versioning-strategy: "increase"
+    # Group security updates together
+    groups:
+      security-updates:
+        patterns:
+          - "*"
+        dependency-type: "production"
+        update-types:
+          - "patch"
+          - "minor"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "02:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    assignees:
+      - "devops-team"
+    labels:
+      - "ci-cd"
+      - "automated"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+
+  # Enable version updates for Docker
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    assignees:
+      - "devops-team"
+    labels:
+      - "docker"
+      - "infrastructure"
+      - "automated"
+    commit-message:
+      prefix: "build"
+      include: "scope"
