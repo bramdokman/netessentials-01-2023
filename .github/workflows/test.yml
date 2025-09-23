@@ -1,0 +1,144 @@
+name: Test and Coverage
+
+on:
+  push:
+    branches: [ main, develop, 'feature/*', 'aca/*' ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dotnet-version: [ '6.0.x' ]
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: ${{ matrix.dotnet-version }}
+
+    - name: Restore dependencies
+      run: |
+        dotnet restore "Exercises/Exercise 1/Solution/Drawing/Shapes/Shapes.csproj"
+        dotnet restore "Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj"
+        dotnet restore "Demos/Live/Module 3/WebApp/WebApp.csproj"
+        dotnet restore "Demos/Live/Module 3/WebApp.Tests/WebApp.Tests.csproj"
+
+    - name: Build
+      run: |
+        dotnet build "Exercises/Exercise 1/Solution/Drawing/Shapes/Shapes.csproj" --configuration Release --no-restore
+        dotnet build "Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj" --configuration Release --no-restore
+        dotnet build "Demos/Live/Module 3/WebApp/WebApp.csproj" --configuration Release --no-restore
+        dotnet build "Demos/Live/Module 3/WebApp.Tests/WebApp.Tests.csproj" --configuration Release --no-restore
+
+    - name: Test Shapes with Coverage
+      run: |
+        cd "Exercises/Exercise 1/Solution/Drawing"
+        dotnet test Shapes.Tests/Shapes.Tests.csproj \
+          --no-build \
+          --configuration Release \
+          --verbosity normal \
+          --logger "trx;LogFileName=shapes-test-results.trx" \
+          --logger "console;verbosity=detailed" \
+          --collect:"XPlat Code Coverage" \
+          /p:CollectCoverage=true \
+          /p:CoverletOutputFormat=cobertura \
+          /p:CoverletOutput=../../../../TestResults/Coverage/shapes-coverage.xml
+
+    - name: Test WebApp with Coverage
+      run: |
+        cd "Demos/Live/Module 3"
+        dotnet test WebApp.Tests/WebApp.Tests.csproj \
+          --no-build \
+          --configuration Release \
+          --verbosity normal \
+          --logger "trx;LogFileName=webapp-test-results.trx" \
+          --logger "console;verbosity=detailed" \
+          --collect:"XPlat Code Coverage" \
+          /p:CollectCoverage=true \
+          /p:CoverletOutputFormat=cobertura \
+          /p:CoverletOutput=../../../TestResults/Coverage/webapp-coverage.xml
+
+    - name: Upload Test Results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results
+        path: |
+          **/*.trx
+          TestResults/
+
+    - name: Upload Coverage Reports
+      uses: actions/upload-artifact@v3
+      with:
+        name: coverage-reports
+        path: TestResults/Coverage/
+
+    - name: Generate Coverage Report
+      run: |
+        dotnet tool install -g dotnet-reportgenerator-globaltool
+        reportgenerator \
+          -reports:"TestResults/Coverage/*.xml" \
+          -targetdir:"TestResults/CoverageReport" \
+          -reporttypes:"Html;Cobertura;MarkdownSummary"
+
+    - name: Upload Coverage Report
+      uses: actions/upload-artifact@v3
+      with:
+        name: coverage-html-report
+        path: TestResults/CoverageReport/
+
+    - name: Coverage Summary
+      run: |
+        echo "## Test Coverage Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        if [ -f "TestResults/CoverageReport/Summary.md" ]; then
+          cat TestResults/CoverageReport/Summary.md >> $GITHUB_STEP_SUMMARY
+        else
+          echo "Coverage report not found" >> $GITHUB_STEP_SUMMARY
+        fi
+
+    - name: Publish Test Results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        files: |
+          **/*.trx
+        check_name: Test Results
+        comment_mode: update last
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '6.0.x'
+
+    - name: Install Code Analysis Tools
+      run: |
+        dotnet tool install -g dotnet-format
+        dotnet tool install -g dotnet-outdated-tool
+
+    - name: Check Code Format
+      run: dotnet format --verify-no-changes --verbosity diagnostic
+
+    - name: Check Outdated Packages
+      run: dotnet outdated --fail-on-updates
+      continue-on-error: true
+
+    - name: Security Scan
+      run: |
+        dotnet list package --vulnerable --include-transitive
+        if [ $? -ne 0 ]; then
+          echo "Vulnerable packages detected!"
+          exit 1
+        fi

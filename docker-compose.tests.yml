@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.tests
+    container_name: netessentials-tests
+    volumes:
+      - ./TestResults:/src/TestResults
+    environment:
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+      - DOTNET_NOLOGO=true
+    command: |
+      bash -c "
+        echo '========================================='
+        echo 'NetEssentials Test Suite'
+        echo '========================================='
+
+        # Create output directories
+        mkdir -p /src/TestResults/Coverage
+        mkdir -p /src/TestResults/CoverageReport
+
+        # Run Shapes tests
+        echo ''
+        echo 'Testing Shapes Library...'
+        echo '-----------------------------------------'
+        cd '/src/Exercises/Exercise 1/Solution/Drawing'
+        dotnet test Shapes.Tests/Shapes.Tests.csproj \
+          --logger 'console;verbosity=normal' \
+          /p:CollectCoverage=true \
+          /p:CoverletOutputFormat='cobertura,json' \
+          /p:CoverletOutput=/src/TestResults/Coverage/
+
+        # Run WebApp tests
+        echo ''
+        echo 'Testing WebApp...'
+        echo '-----------------------------------------'
+        cd '/src/Demos/Live/Module 3'
+        dotnet test WebApp.Tests/WebApp.Tests.csproj \
+          --logger 'console;verbosity=normal' \
+          /p:CollectCoverage=true \
+          /p:CoverletOutputFormat='cobertura,json' \
+          /p:CoverletOutput=/src/TestResults/Coverage/
+
+        echo ''
+        echo '========================================='
+        echo 'All Tests Completed!'
+        echo '========================================='
+        echo ''
+        echo 'Coverage reports generated in TestResults/Coverage/'
+
+        # List test results
+        echo ''
+        echo 'Test Results Summary:'
+        ls -la /src/TestResults/Coverage/
+      "
