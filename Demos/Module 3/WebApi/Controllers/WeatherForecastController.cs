@@ -21,13 +21,11 @@ namespace WebApi.Controllers
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
-            // Check Authentication Data
+            // Log authentication attempt without exposing sensitive data
             if (Request.Headers.Authorization.Count > 0)
             {
-                foreach (var item in Request.Headers.Authorization)
-                {
-                    Console.WriteLine($"{item}");
-                }
+                _logger.LogInformation("Authenticated request received for weather forecast");
+                // Never log actual authentication tokens or sensitive headers
             }
 
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast

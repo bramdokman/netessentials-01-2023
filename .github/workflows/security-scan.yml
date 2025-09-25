@@ -1,0 +1,143 @@
+name: Security Vulnerability Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run security scan weekly on Monday at 9 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dotnet-version: ['6.0.x', '7.0.x', '8.0.x']
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: ${{ matrix.dotnet-version }}
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Check for vulnerable packages
+      run: |
+        echo "Checking for vulnerable packages..."
+        for proj in $(find . -name "*.csproj"); do
+          echo "Scanning: $proj"
+          cd $(dirname "$proj")
+          dotnet list package --vulnerable --include-transitive
+          cd - > /dev/null
+        done
+
+    - name: Check for outdated packages
+      run: |
+        echo "Checking for outdated packages..."
+        for proj in $(find . -name "*.csproj"); do
+          echo "Checking: $proj"
+          cd $(dirname "$proj")
+          dotnet list package --outdated
+          cd - > /dev/null
+        done
+
+    - name: Security Code Scan
+      run: |
+        # Install security code scanning tool
+        dotnet tool install --global security-scan
+
+        # Run security scan
+        security-scan . || true
+
+    - name: Run custom security scan
+      run: |
+        chmod +x ./security-scan.sh
+        ./security-scan.sh || true
+
+    - name: OWASP Dependency Check
+      uses: dependency-check/Dependency-Check_Action@main
+      with:
+        project: 'netessentials-01-2023'
+        path: '.'
+        format: 'HTML'
+        args: >
+          --enableRetired
+          --enableExperimental
+
+    - name: Upload security reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-reports
+        path: |
+          **/dependency-check-report.html
+          SECURITY_SCAN_REPORT.md
+
+    - name: Create Security Issue
+      if: failure()
+      uses: actions/github-script@v6
+      with:
+        script: |
+          const title = '🔒 Security Vulnerability Detected';
+          const body = `
+          ## Security Scan Failed
+
+          A security vulnerability has been detected in the codebase.
+
+          **Date**: ${new Date().toISOString()}
+          **Branch**: ${{ github.ref }}
+          **Commit**: ${{ github.sha }}
+
+          Please review the security scan artifacts and address the vulnerabilities immediately.
+
+          ### Actions Required:
+          1. Download and review the security report artifacts
+          2. Fix identified vulnerabilities
+          3. Re-run the security scan
+
+          ---
+          *This issue was automatically created by the security scanning workflow.*
+          `;
+
+          github.rest.issues.create({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            title: title,
+            body: body,
+            labels: ['security', 'high-priority']
+          });
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Install .NET Security Tools
+      run: |
+        dotnet tool install --global dotnet-format
+        dotnet tool install --global dotnet-outdated-tool
+
+    - name: Code Format Check
+      run: dotnet format --verify-no-changes --verbosity diagnostic
+
+    - name: Build with security warnings as errors
+      run: |
+        for proj in $(find . -name "*.csproj"); do
+          echo "Building: $proj"
+          dotnet build "$proj" -warnaserror
+        done
