@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shapes", "Shapes\Shapes.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DrawNotSoPerfect", "DrawNotSoPerfect\DrawNotSoPerfect.csproj", "{A1C0F3DA-9405-4552-9211-90E095B6EA84}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shapes.Tests", "Shapes.Tests\Shapes.Tests.csproj", "{B2A1F3E9-5C5D-4E8A-9B3C-D1E2F3A4B5C6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{A1C0F3DA-9405-4552-9211-90E095B6EA84}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1C0F3DA-9405-4552-9211-90E095B6EA84}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1C0F3DA-9405-4552-9211-90E095B6EA84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2A1F3E9-5C5D-4E8A-9B3C-D1E2F3A4B5C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2A1F3E9-5C5D-4E8A-9B3C-D1E2F3A4B5C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2A1F3E9-5C5D-4E8A-9B3C-D1E2F3A4B5C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2A1F3E9-5C5D-4E8A-9B3C-D1E2F3A4B5C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

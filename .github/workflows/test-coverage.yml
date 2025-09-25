@@ -1,0 +1,123 @@
+name: Test Coverage
+
+on:
+  push:
+    branches: [ main, develop, "aca/*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        dotnet-version: [ '8.0.x' ]
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: ${{ matrix.dotnet-version }}
+
+    - name: Restore dependencies
+      run: |
+        find . -name "*.csproj" -not -path "./Demos/*" -not -path "*/obj/*" -exec dotnet restore {} \;
+
+    - name: Build
+      run: |
+        find . -name "*.csproj" -not -path "./Demos/*" -not -path "*/obj/*" -exec dotnet build {} --no-restore --configuration Release \;
+
+    - name: Test Exercise 1
+      if: always()
+      run: |
+        if [ -f "./Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj" ]; then
+          dotnet test "./Exercises/Exercise 1/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj" \
+            --no-build \
+            --configuration Release \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --settings:./coverlet.runsettings \
+            --results-directory:./TestResults/Exercise1
+        fi
+
+    - name: Test Exercise 2
+      if: always()
+      run: |
+        if [ -f "./Exercises/Exercise 2/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj" ]; then
+          dotnet test "./Exercises/Exercise 2/Solution/Drawing/Shapes.Tests/Shapes.Tests.csproj" \
+            --no-build \
+            --configuration Release \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --settings:./coverlet.runsettings \
+            --results-directory:./TestResults/Exercise2
+        fi
+
+    - name: Test Exercise 3
+      if: always()
+      run: |
+        if [ -f "./Exercises/Exercise 3/Solution/RssSolution/Feeds.Tests/Feeds.Tests.csproj" ]; then
+          dotnet test "./Exercises/Exercise 3/Solution/RssSolution/Feeds.Tests/Feeds.Tests.csproj" \
+            --no-build \
+            --configuration Release \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --settings:./coverlet.runsettings \
+            --results-directory:./TestResults/Exercise3
+        fi
+
+    - name: Test Exercise 4
+      if: always()
+      run: |
+        if [ -f "./Exercises/Exercise 4/Solution/Calculator.Tests/Calculator.Tests.csproj" ]; then
+          dotnet test "./Exercises/Exercise 4/Solution/Calculator.Tests/Calculator.Tests.csproj" \
+            --no-build \
+            --configuration Release \
+            --verbosity normal \
+            --collect:"XPlat Code Coverage" \
+            --settings:./coverlet.runsettings \
+            --results-directory:./TestResults/Exercise4
+        fi
+
+    - name: Generate Coverage Report
+      if: always()
+      run: |
+        dotnet tool install -g dotnet-reportgenerator-globaltool
+        reportgenerator \
+          -reports:"./TestResults/**/coverage.cobertura.xml" \
+          -targetdir:"./TestResults/CoverageReport" \
+          -reporttypes:"Cobertura;HtmlInline_AzurePipelines;TextSummary" \
+          -verbosity:"Info"
+
+    - name: Upload coverage reports to Codecov
+      if: always()
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./TestResults/**/coverage.cobertura.xml
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: false
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-results
+        path: TestResults/
+
+    - name: Upload coverage report
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: coverage-report
+        path: TestResults/CoverageReport/
+
+    - name: Display Coverage Summary
+      if: always()
+      run: |
+        if [ -f "./TestResults/CoverageReport/Summary.txt" ]; then
+          cat "./TestResults/CoverageReport/Summary.txt"
+        fi
